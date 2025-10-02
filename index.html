@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Inheritance Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Step 1 of 5</div>
+    </div>
+
+    <!-- Page 1: Law Selection -->
+    <div class="page active" id="page1">
+        <div class="container">
+            <div class="form-card">
+                <h1>Indian Inheritance Calculator</h1>
+                <h2>Select applicable succession law</h2>
+                
+                <div class="law-selection">
+                    <div class="law-option">
+                        <input type="radio" id="hindu" name="law" value="hindu">
+                        <label for="hindu">
+                            <div class="law-title">Hindu Succession Act, 1956</div>
+                            <div class="law-tooltip">Applies to Hindus, Sikhs, Jains, Buddhists</div>
+                        </label>
+                    </div>
+                    
+                    <div class="law-option">
+                        <input type="radio" id="muslimSunni" name="law" value="muslimSunni">
+                        <label for="muslimSunni">
+                            <div class="law-title">Muslim Law - Sunni</div>
+                            <div class="law-tooltip">Hanafi school - most common in India</div>
+                        </label>
+                    </div>
+                    
+                    <div class="law-option">
+                        <input type="radio" id="muslimShia" name="law" value="muslimShia">
+                        <label for="muslimShia">
+                            <div class="law-title">Muslim Law - Shia</div>
+                            <div class="law-tooltip">Ithna Ashari school</div>
+                        </label>
+                    </div>
+                    
+                    <div class="law-option">
+                        <input type="radio" id="christian" name="law" value="christian">
+                        <label for="christian">
+                            <div class="law-title">Indian Succession Act - Christians</div>
+                            <div class="law-tooltip">For Indian Christians</div>
+                        </label>
+                    </div>
+                    
+                    <div class="law-option">
+                        <input type="radio" id="parsi" name="law" value="parsi">
+                        <label for="parsi">
+                            <div class="law-title">Indian Succession Act - Parsis</div>
+                            <div class="law-tooltip">For Parsi community</div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--primary btn--lg" id="nextBtn1">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Deceased Details -->
+    <div class="page" id="page2">
+        <div class="container">
+            <div class="form-card">
+                <h2>Deceased Person Details</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="deceasedName">Name of deceased *</label>
+                    <input type="text" class="form-control" id="deceasedName" required autocomplete="name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Gender *</label>
+                    <div class="radio-group">
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="dateOfDeath">Date of death *</label>
+                    <input type="date" class="form-control" id="dateOfDeath" required 
+                           min="1900-01-01" max="2099-12-31" autocomplete="off">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="maritalStatus">Marital status at death *</label>
+                    <select class="form-control" id="maritalStatus" required>
+                        <option value="">Select status</option>
+                        <option value="married">Married</option>
+                        <option value="widowed">Widowed</option>
+                        <option value="unmarried">Unmarried</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="religionAtDeath">Religion at time of death</label>
+                    <input type="text" class="form-control" id="religionAtDeath" readonly>
+                </div>
+
+                <!-- Hindu-specific sections -->
+                <div id="hinduSections" class="hidden">
+                    <div class="form-group property-type-section">
+                        <label class="form-label">Property Type (Hindu Males Only)</label>
+                        <div class="radio-group">
+                            <input type="radio" id="coparcenary" name="propertyType" value="coparcenary">
+                            <label for="coparcenary">
+                                Coparcenary Property
+                                <span class="tooltip" title="Ancestral property subject to equal division among coparceners">ⓘ</span>
+                            </label>
+                            <input type="radio" id="separate" name="propertyType" value="separate">
+                            <label for="separate">
+                                Separate Property
+                                <span class="tooltip" title="Self-acquired property not subject to coparcenary rights">ⓘ</span>
+                            </label>
+                            <input type="radio" id="mixed" name="propertyType" value="mixed">
+                            <label for="mixed">Mixed Property</label>
+                        </div>
+                    </div>
+
+                    <div class="critical-validation">
+                        <h3>⚠️ Critical Question for Multiple Wives Validation</h3>
+                        <label class="form-label">Were any marriages solemnized before May 18, 1955? *</label>
+                        <div class="radio-group">
+                            <input type="radio" id="pre1955Yes" name="pre1955Marriages" value="yes">
+                            <label for="pre1955Yes">Yes</label>
+                            <input type="radio" id="pre1955No" name="pre1955Marriages" value="no">
+                            <label for="pre1955No">No</label>
+                            <input type="radio" id="pre1955NA" name="pre1955Marriages" value="na">
+                            <label for="pre1955NA">Not Applicable</label>
+                        </div>
+                        <div class="warning-text">
+                            This affects validity of multiple wives under Hindu law. Post-1955 polygamous marriages are void.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--outline" id="prevBtn2">Previous</button>
+                    <button class="btn btn--primary" id="nextBtn2">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Heirs Information -->
+    <div class="page" id="page3">
+        <div class="container">
+            <div class="form-card">
+                <h2>Heirs Information</h2>
+                <div class="heirs-counter">
+                    <span id="heirsCount">Total heirs: 0</span>
+                    <span id="wivesCount" class="wives-counter hidden">Wives: 0</span>
+                </div>
+
+                <!-- Multiple Wives Management Section -->
+                <div id="wivesSection" class="wives-management hidden">
+                    <h3>Multiple Wives Management</h3>
+                    <div id="wivesContainer"></div>
+                    <div class="wives-summary">
+                        <div id="wivesSummary"></div>
+                        <button class="btn btn--secondary" id="addWifeBtn">+ Add Another Wife</button>
+                    </div>
+                </div>
+
+                <!-- Other Heirs Section -->
+                <div class="heirs-section">
+                    <h3>Other Heirs</h3>
+                    <div id="heirsContainer"></div>
+                    <button class="btn btn--secondary" id="addHeirBtn">+ Add Heir</button>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--outline" id="prevBtn3">Previous</button>
+                    <button class="btn btn--primary" id="nextBtn3">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Property Details -->
+    <div class="page" id="page4">
+        <div class="container">
+            <div class="form-card">
+                <h2>Property Details</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="totalEstate">Total estate value *</label>
+                    <div class="currency-input">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" class="form-control" id="totalEstate" min="0" step="1000" required>
+                    </div>
+                </div>
+
+                <!-- Hindu Female Property Source -->
+                <div id="hinduFemaleSection" class="hidden">
+                    <div class="form-group">
+                        <label class="form-label">Property Source (Hindu Females)</label>
+                        <div class="radio-group">
+                            <input type="radio" id="generalProperty" name="propertySource" value="general">
+                            <label for="generalProperty">
+                                General Property
+                                <span class="tooltip" title="Self-acquired or inherited from sources other than father/mother/husband">ⓘ</span>
+                            </label>
+                            <input type="radio" id="fatherMother" name="propertySource" value="fatherMother">
+                            <label for="fatherMother">
+                                Inherited from Father/Mother
+                                <span class="tooltip" title="Special succession rules apply under Section 15(2)">ⓘ</span>
+                            </label>
+                            <input type="radio" id="husband" name="propertySource" value="husband">
+                            <label for="husband">
+                                Inherited from Husband/Father-in-law
+                                <span class="tooltip" title="Returns to husband's heirs in absence of children">ⓘ</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Muslim Will Section -->
+                <div id="muslimWillSection" class="hidden">
+                    <div class="form-group">
+                        <input type="checkbox" id="hasWill" name="hasWill">
+                        <label for="hasWill">Deceased left a will (wasiyat)</label>
+                    </div>
+                    
+                    <div id="willDetails" class="hidden">
+                        <div class="form-group">
+                            <label class="form-label" for="willAmount">Amount bequeathed</label>
+                            <div class="currency-input">
+                                <span class="currency-symbol">₹</span>
+                                <input type="number" class="form-control" id="willAmount" min="0">
+                            </div>
+                            <div class="validation-note">Note: Cannot exceed 1/3 of estate without heirs' consent</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="willBeneficiaries">Will beneficiaries</label>
+                            <textarea class="form-control" id="willBeneficiaries" rows="3" placeholder="List beneficiaries of the will"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deductions -->
+                <div class="form-group">
+                    <input type="checkbox" id="hasDeductions" name="hasDeductions">
+                    <label for="hasDeductions">Deduct funeral expenses and debts</label>
+                </div>
+                
+                <div id="deductionsDetails" class="form-group hidden">
+                    <label class="form-label" for="deductionAmount">Amount to deduct</label>
+                    <div class="currency-input">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" class="form-control" id="deductionAmount" min="0">
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--outline" id="prevBtn4">Previous</button>
+                    <button class="btn btn--primary btn--lg" id="calculateBtn">Calculate Inheritance</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Results -->
+    <div class="page" id="page5">
+        <div class="container">
+            <div class="results-card">
+                <h2>Inheritance Calculation Results</h2>
+                
+                <div class="results-summary" id="resultsSummary"></div>
+                
+                <div class="results-breakdown" id="resultsBreakdown"></div>
+                
+                <div class="results-chart" style="position: relative; height: 400px;">
+                    <canvas id="resultsChart"></canvas>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn--outline" id="prevBtn5">Edit Previous Inputs</button>
+                    <button class="btn btn--secondary" id="printBtn">Print Results</button>
+                    <button class="btn btn--primary" id="newCalculationBtn">Start New Calculation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal hidden" id="loadingModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <h3>Calculating Inheritance...</h3>
+            <p id="loadingTip">Legal Fact: Hindu Succession Act was enacted in 1956 to provide equal rights to all heirs.</p>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal hidden" id="errorModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h3>⚠️ Validation Error</h3>
+            <p id="errorMessage"></p>
+            <button class="btn btn--primary" id="closeErrorBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal hidden" id="confirmationModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h3>Confirm Multiple Wives</h3>
+            <div id="confirmationMessage"></div>
+            <div class="modal-actions">
+                <button class="btn btn--outline" id="cancelConfirmBtn">Cancel</button>
+                <button class="btn btn--primary" id="proceedConfirmBtn">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
